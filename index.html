@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartWaste - Clean City. Green Tomorrow</title>
+<meta name="theme-color" content="#0b5d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+<script>window.SW = {center: {{ center|tojson }}, types: {{ types|tojson }}};</script>
+</head>
+<body>
+
+<!-- ============ Login / Register ============ -->
+<section id="auth" class="auth" hidden>
+  <div class="auth-hero">
+    <div class="brand light" id="auth-brand"></div>
+    <h1>A cleaner city<br>starts with you.</h1>
+    <p>Identify waste with AI, report garbage problems with a photo and a map pin, track every complaint, and earn ₹5 coupons for each verified report.</p>
+    <ul class="auth-points">
+      <li><span>🧠</span> AI waste identification</li>
+      <li><span>📍</span> Photo + location reports</li>
+      <li><span>🎁</span> 1 verified complaint = ₹5 coupon</li>
+    </ul>
+  </div>
+  <div class="auth-card">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="login" role="tab">Log in</button>
+      <button class="tab" data-tab="register" role="tab">Create account</button>
+    </div>
+    <form id="login-form" class="form" autocomplete="on">
+      <label>Email<input name="email" type="email" required autocomplete="username" placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+      <p class="form-error" role="alert"></p>
+      <button class="btn primary block" type="submit">Log in</button>
+      <div class="demo">
+        <span>Demo accounts</span>
+        <div class="chips">
+          <button type="button" class="chip" data-demo="citizen">👩 Citizen</button>
+          <button type="button" class="chip" data-demo="partner">🏪 Partner store</button>
+          <button type="button" class="chip" data-demo="admin">🏛️ Municipal admin</button>
+        </div>
+      </div>
+    </form>
+    <form id="register-form" class="form" hidden autocomplete="on">
+      <label>Full name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Password<input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"></label>
+      <label>I am a
+        <select name="role"><option value="citizen">Citizen</option><option value="partner">Partner store owner</option></select>
+      </label>
+      <p class="form-error" role="alert"></p>
+      <button class="btn primary block" type="submit">Create account</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ App shell ============ -->
+<div id="app" class="app" hidden>
+  <div class="scrim" id="scrim"></div>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/home" id="side-brand"></a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="side-card">
+      <div id="side-art"></div>
+      <strong>Together for<br>a Greener City</strong>
+      <a class="btn small light" href="#/report">Be the Change <span id="ic-arrow-side"></span></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menu-btn" aria-label="Open menu"></button>
+      <form class="search" id="search-form" role="search">
+        <span id="ic-search"></span>
+        <input id="search-input" type="search" placeholder="Search for products, stores or coupons…" aria-label="Search">
+      </form>
+      <div class="top-actions">
+        <button class="icon-btn" id="cart-btn" aria-label="Cart"><span id="ic-cart"></span><b class="badge" id="cart-count" hidden>0</b></button>
+        <div class="pop-wrap">
+          <button class="icon-btn" id="bell-btn" aria-label="Notifications"><span id="ic-bell"></span><b class="badge red" id="bell-count" hidden>0</b></button>
+          <div class="popover" id="bell-pop" hidden></div>
+        </div>
+        <div class="pop-wrap">
+          <button class="user-btn" id="user-btn" aria-haspopup="true">
+            <span class="avatar" id="avatar"></span><span id="user-name"></span><span id="ic-down"></span>
+          </button>
+          <div class="popover menu" id="user-pop" hidden>
+            <a href="#/profile">My Profile</a>
+            <button id="logout-btn">Log out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<aside id="cart" class="drawer" hidden aria-label="Cart"></aside>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/art.js"></script>
+<script src="/static/waste-data.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
